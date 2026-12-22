@@ -1,0 +1,34 @@
+{
+  "themes": [
+    {
+      "id": "bubble",
+      "name": "气泡膜",
+      "sfx": "pop",
+      "desc": "清脆快递气泡，一捏就爽",
+      "trayBg": "#FFFFFF",
+      "trayBorder": "#F1DCCB",
+      "accent": "#FE5F55",
+      "palette": ["#7AD7C3", "#88C9FA", "#FFA7B8", "#C8AEFA"]
+    },
+    {
+      "id": "mochi",
+      "name": "糯汤圆",
+      "sfx": "mochi",
+      "desc": "软弹麻薯手感，越揉越甜",
+      "trayBg": "#FFFBF6",
+      "trayBorder": "#EAD5C8",
+      "accent": "#E87A90",
+      "palette": ["#F9C5D1", "#FFE1A8", "#CBE8BA", "#D8C9F2"]
+    },
+    {
+      "id": "goldbean",
+      "name": "好运豆",
+      "sfx": "gold",
+      "desc": "清亮金豆脆响，旺气翻倍",
+      "trayBg": "#FFFDF4",
+      "trayBorder": "#EED8A1",
+      "accent": "#E09128",
+      "palette": ["#FFD166", "#FFAE6D", "#F4D35E", "#F7B2BD"]
+    }
+  ]
+}

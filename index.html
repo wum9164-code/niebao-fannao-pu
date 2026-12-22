@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>捏爆烦恼铺 · 原创竖屏H5解压小游戏</title>
+  <script>
+    (function () {
+      var isMobile = /Android|iPhone|iPad|iPod|Mobile|MicroMessenger|Aweme/i.test(navigator.userAgent || '')
+        || (window.innerWidth > 0 && window.innerWidth <= 620);
+      if (isMobile && location.search.indexOf('shell=1') === -1) {
+        var q = location.search || '?scene=detail';
+        location.replace('game.html' + q);
+      }
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #2d2638 0%, #171822 72%);
+      color: #f4f1ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+    .phone-wrap {
+      padding: 13px;
+      border-radius: 44px;
+      background: #0e1016;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #363948;
+    }
+    .screen {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      max-height: calc(100vh - 64px);
+      aspect-ratio: 390 / 844;
+      border-radius: 32px;
+      overflow: hidden;
+      background: #fff4e8;
+    }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .overlay { position: absolute; inset: 0; pointer-events: none; display: none; }
+    .overlay.show { display: block; }
+    .feed-right {
+      position: absolute; right: 10px; bottom: 132px; width: 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .dy-dot {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(25, 25, 32, 0.30); border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex; align-items: center; justify-content: center; font-size: 12px; color: #fff;
+    }
+    .feed-bottom { position: absolute; left: 16px; right: 72px; bottom: 22px; color: #3a2622; font-size: 13px; line-height: 1.5; }
+    .platform-btn {
+      pointer-events: auto; display: inline-block; margin-bottom: 8px; padding: 8px 18px;
+      border-radius: 999px; border: 0; background: rgba(22, 24, 35, 0.8); color: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .platform-btn:hover { background: #fe2c55; }
+    .detail-top {
+      position: absolute; top: 14px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .back-pill {
+      pointer-events: auto; padding: 6px 14px; border-radius: 999px; border: 0;
+      background: rgba(22, 24, 35, 0.65); color: #fff; font-size: 13px; cursor: pointer;
+    }
+    .panel {
+      width: 316px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: rgba(254, 95, 85, 0.2); color: #ff9c94; font-size: 12px; margin-bottom: 12px;
+    }
+    .sub { margin: 0 0 18px; font-size: 13px; color: #c4c0cf; line-height: 1.6; }
+    .group { margin-bottom: 16px; }
+    .label { font-size: 12px; color: #9c97aa; margin-bottom: 8px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 84px; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-size: 13px; cursor: pointer;
+    }
+    .btn.active { background: #fe5f55; border-color: #fe5f55; font-weight: 600; }
+    .btn:hover:not(.active) { background: rgba(255, 255, 255, 0.16); }
+    .tip {
+      margin-top: 14px; padding: 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05); font-size: 12px; line-height: 1.7; color: #dcd8e5;
+    }
+    a { color: #ff9c8f; }
+  </style>
+</head>
+<body>
+  <div class="phone-wrap">
+    <div class="screen" id="screen">
+      <iframe id="frame" src="game.html" allow="autoplay"></iframe>
+      <div class="overlay show" id="feedOverlay">
+        <div class="feed-right">
+          <div class="dy-dot">赞</div>
+          <div class="dy-dot">评</div>
+          <div class="dy-dot">藏</div>
+          <div class="dy-dot">转</div>
+        </div>
+        <div class="feed-bottom">
+          <button class="platform-btn" onclick="switchScene('detail')">平台主按钮 · 进入详情页</button>
+          <div><strong>@捏爆烦恼铺</strong> · #抖音小站</div>
+        </div>
+      </div>
+      <div class="overlay" id="detailOverlay">
+        <div class="detail-top">
+          <button class="back-pill" onclick="switchScene('feed')">← 返回 Feed</button>
+          <span class="back-pill" style="pointer-events:none">··· | ✕</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <span class="badge">抖音小站规范 · 原创竖屏 H5 解压小游戏</span>
+    <h1>捏爆烦恼铺</h1>
+    <p class="sub">3 秒上手、30 秒单手解压。点任意气泡立即开局并伴随脆响与动画反馈，结束后生成可截屏分享的「烦恼粉碎诊断书」。</p>
+
+    <div class="group">
+      <div class="label">互动场景切换（同局进度无缝衔接）</div>
+      <div class="row">
+        <button class="btn active" id="btnFeed" onclick="switchScene('feed')">Feed 沉浸流</button>
+        <button class="btn" id="btnDetail" onclick="switchScene('detail')">详情页模式</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="label">多端竖屏视口测试</div>
+      <div class="row">
+        <button class="btn active" id="dev14" onclick="setSize(390, 844, 'dev14')">iPhone 14</button>
+        <button class="btn" id="devSE" onclick="setSize(375, 667, 'devSE')">iPhone SE</button>
+        <button class="btn" id="devAnd" onclick="setSize(360, 800, 'devAnd')">Android</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="label">预览控制</div>
+      <div class="row">
+        <button class="btn" id="btnChrome" onclick="toggleChrome()">隐藏抖音占位</button>
+        <button class="btn" onclick="reloadGame()">冷启动重开</button>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>评审体验指引：</strong><br>
+      1. <strong>Feed 沉浸流</strong>：严格遵循仅独立单击规范，点任意气泡秒开局，雷云泡可单点连锁清屏。<br>
+      2. <strong>详情页模式</strong>：无缝接续本局分数与倒计时，解锁<strong>单手按住横扫连捏</strong>及「气泡膜 / 糯汤圆 / 好运豆」三大手感主题。<br>
+      3. <strong>趣味结算页</strong>：30 秒结束自动生成 6 档段位诊断书与朱红印章，支持一键截屏晒图与再来一盘。<br><br>
+      直链：<a href="game.html">Feed 纯净页</a> · <a href="game.html?scene=detail">详情页冷启动</a>
+    </div>
+  </div>
+
+  <script>
+    var currentScene = 'feed';
+    var showChrome = true;
+    var frame = document.getElementById('frame');
+
+    function syncChrome() {
+      document.getElementById('feedOverlay').classList.toggle('show', showChrome && currentScene === 'feed');
+      document.getElementById('detailOverlay').classList.toggle('show', showChrome && currentScene === 'detail');
+      document.getElementById('btnFeed').classList.toggle('active', currentScene === 'feed');
+      document.getElementById('btnDetail').classList.toggle('active', currentScene === 'detail');
+    }
+    function switchScene(scene) {
+      currentScene = scene;
+      syncChrome();
+      if (frame.contentWindow) {
+        frame.contentWindow.postMessage({ type: 'dy:sceneChange', scene: scene }, '*');
+      }
+    }
+    function toggleChrome() {
+      showChrome = !showChrome;
+      document.getElementById('btnChrome').textContent = showChrome ? '隐藏抖音占位' : '显示抖音占位';
+      syncChrome();
+    }
+    function setSize(w, h, id) {
+      var s = document.getElementById('screen');
+      s.style.width = w + 'px';
+      s.style.height = h + 'px';
+      s.style.aspectRatio = w + ' / ' + h;
+      ['dev14', 'devSE', 'devAnd'].forEach(function (k) {
+        document.getElementById(k).classList.toggle('active', k === id);
+      });
+    }
+    function reloadGame() {
+      frame.src = currentScene === 'detail' ? 'game.html?scene=detail&t=' + Date.now() : 'game.html?t=' + Date.now();
+    }
+  </script>
+</body>
+</html>
